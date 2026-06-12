@@ -1,223 +1,117 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
-  FiMail,
-  FiPhone,
-  FiMapPin,
   FiGithub,
   FiTwitter,
   FiLinkedin,
-  FiInstagram,
 } from "react-icons/fi";
 
 export default function Footer() {
-  const links = [
+  const footerLinks = [
     {
       title: "Services",
       items: [
-        { name: "Web Development", href: "/services/web" },
-        { name: "Mobile Apps", href: "/services/mobile" },
-        { name: "UI/UX Design", href: "/services/design" },
-        { name: "DevOps", href: "/services/devops" },
+        { name: "Web App Development", href: "#services" },
+        { name: "Mobile Applications", href: "#services" },
+        { name: "Backend API Engineering", href: "#services" },
+        { name: "UI/UX Design Solutions", href: "#services" },
+        { name: "DevOps & Cloud Server", href: "#services" },
       ],
     },
     {
       title: "Company",
       items: [
-        { name: "About Us", href: "/about" },
-        { name: "Our Work", href: "/work" },
-        { name: "Careers", href: "/careers" },
-        { name: "Blog", href: "/blog" },
+        { name: "About WebCraft", href: "#" },
+        { name: "Technology Stack", href: "#technologies" },
+        { name: "Selected Projects", href: "#projects" },
+        { name: "Client Testimonials", href: "#testimonials" },
       ],
     },
     {
-      title: "Support",
+      title: "Resources & Legal",
       items: [
-        { name: "Contact Us", href: "/contact" },
-        { name: "FAQs", href: "/faq" },
-        { name: "Privacy Policy", href: "/privacy" },
-        { name: "Terms of Service", href: "/terms" },
+        { name: "Contact Inquiry", href: "#contact" },
+        { name: "Privacy Policy", href: "#" },
+        { name: "Terms of Service", href: "#" },
       ],
     },
   ];
 
   const socialLinks = [
-    { icon: <FiGithub className="w-5 h-5" />, name: "GitHub", href: "#" },
-    { icon: <FiTwitter className="w-5 h-5" />, name: "Twitter", href: "#" },
-    { icon: <FiLinkedin className="w-5 h-5" />, name: "LinkedIn", href: "#" },
-    { icon: <FiInstagram className="w-5 h-5" />, name: "Instagram", href: "#" },
+    { icon: <FiGithub className="w-4 h-4" />, name: "GitHub", href: "#" },
+    { icon: <FiTwitter className="w-4 h-4" />, name: "Twitter", href: "#" },
+    { icon: <FiLinkedin className="w-4 h-4" />, name: "LinkedIn", href: "#" },
   ];
 
   return (
-    <footer className="relative bg-neutral-900 text-neutral-200 pt-24 pb-12 overflow-hidden">
-      {/* Floating tech bubbles (dark version) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-white/5 border border-white/10"
-            style={{
-              width: Math.random() * 120 + 60,
-              height: Math.random() * 120 + 60,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, (Math.random() - 0.5) * 80],
-              x: [0, (Math.random() - 0.5) * 80],
-            }}
-            transition={{
-              duration: Math.random() * 20 + 15,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative container mx-auto px-5 max-w-7xl">
-        {/* Top Row - Brand, Social, Contact */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="grid md:grid-cols-3 gap-8 mb-16 items-start"
-        >
-          {/* Brand Section */}
-          <div className="space-y-4">
-            <Link href="/" className="text-2xl font-bold inline-block">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
-                HustleCode
+    <footer className="bg-[#0F0F11] text-neutral-400 pt-20 pb-10 border-t border-neutral-800">
+      <div className="container mx-auto px-6 max-w-7xl">
+        
+        {/* Main Columns Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-neutral-800/80">
+          
+          {/* Logo & Description */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link
+              href="/"
+              className="text-lg font-black tracking-tight text-white flex items-center gap-2"
+            >
+              <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#6E45E2] to-[#89D4CF] flex items-center justify-center text-white text-xs font-black shadow-sm">
+                W
               </span>
+              <span>WebCraft</span>
             </Link>
-            <p className="text-neutral-400">
-              Building the future with modern technologies and innovative
-              solutions.
+            <p className="text-sm text-neutral-500 leading-relaxed max-w-xs">
+              We design and engineer high-performance web applications and native mobile products using React, NextJS, Expo, and Node.js.
             </p>
-          </div>
-
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-white">
-              Connect With Us
-            </h3>
-            <div className="flex gap-4">
-              {socialLinks.map((social, i) => (
-                <motion.a
-                  key={i}
+            <div className="flex gap-2.5">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
                   href={social.href}
-                  whileHover={{ y: -5 }}
-                  className="p-2.5 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                  className="w-8 h-8 rounded-full bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:text-white flex items-center justify-center transition-all"
                   aria-label={social.name}
                 >
                   {social.icon}
-                </motion.a>
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-white">Contact Info</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <FiMail className="text-cyan-400 mt-1 flex-shrink-0" />
-                <a
-                  href="mailto:contact@hustlecode.com"
-                  className="hover:text-white transition-colors"
-                >
-                  contact@hustlecode.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <FiPhone className="text-cyan-400 mt-1 flex-shrink-0" />
-                <a
-                  href="tel:+1234567890"
-                  className="hover:text-white transition-colors"
-                >
-                  +1 (234) 567-890
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <FiMapPin className="text-cyan-400 mt-1 flex-shrink-0" />
-                <span className="hover:text-white transition-colors">
-                  123 Tech Street, Silicon Valley
-                </span>
-              </li>
-            </ul>
+          {/* Links Grid */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {footerLinks.map((group) => (
+              <div key={group.title} className="space-y-4">
+                <h3 className="text-xs uppercase font-extrabold tracking-wider text-white">
+                  {group.title}
+                </h3>
+                <ul className="space-y-2.5">
+                  {group.items.map((item) => (
+                    <li key={item.name}>
+                      <Link
+                        href={item.href}
+                        className="text-sm text-neutral-500 hover:text-white transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </motion.div>
 
-        {/* Middle Row - Navigation Links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid lg:grid-cols-3 gap-12 mb-16"
-        >
-          {links.map((group, i) => (
-            <div key={i}>
-              <h3 className="text-lg font-semibold text-white mb-5">
-                {group.title}
-              </h3>
-              <ul className="space-y-3">
-                {group.items.map((item, j) => (
-                  <motion.li
-                    key={j}
-                    whileHover={{ x: 5 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                  >
-                    <Link
-                      href={item.href}
-                      className="text-neutral-400 hover:text-white transition-colors flex items-center gap-2"
-                    >
-                      <span className="w-1 h-1 rounded-full bg-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                      {item.name}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </motion.div>
+        </div>
 
-        {/* Bottom bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4"
-        >
-          <p className="text-neutral-400 text-sm">
-            © {new Date().getFullYear()} HustleCode. All rights reserved.
-          </p>
+        {/* Bottom copyright details */}
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-600">
+          <p>© {new Date().getFullYear()} WebCraft Studio. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link
-              href="/privacy"
-              className="text-neutral-400 hover:text-white text-sm transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-neutral-400 hover:text-white text-sm transition-colors"
-            >
-              Terms of Service
-            </Link>
-            <Link
-              href="/cookies"
-              className="text-neutral-400 hover:text-white text-sm transition-colors"
-            >
-              Cookie Policy
-            </Link>
+            <span>Powered by Next.js & Tailwind</span>
           </div>
-        </motion.div>
+        </div>
+
       </div>
     </footer>
   );

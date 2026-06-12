@@ -292,7 +292,7 @@ const resolvers = mergeResolvers([
   };
 
   // Render different content blocks based on type
-  const renderContent = (item, index: number) => {
+  const renderContent = (item, index) => {
     switch (item.type) {
       case "paragraph":
         return (

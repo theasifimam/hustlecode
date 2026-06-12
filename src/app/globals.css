@@ -1,22 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --primary: #2563eb;
-  --secondary: #1e40af;
-  --dark: #1e293b;
-  --light: #f8fafc;
-  --accent: #f59e0b;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-primary: #6E45E2;
+  --color-brand-primary-hover: #5D3AC7;
+  --color-brand-secondary: #89D4CF;
+  --color-brand-accent: #7209b7;
+  --color-brand-light-bg: #FAF9F6;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Custom CSS utilities for a dribbble style website */
 body {
-  background-color: var(--light);
-  color: var(--dark);
+  background-color: var(--color-brand-light-bg);
+  color: #121212;
+}
+
+/* Subtle grid overlay pattern */
+.bg-grid-subtle {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+.dark .bg-grid-subtle {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1.2px, transparent 1.2px);
+}
+
+/* Card glassmorphic effects */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.dark .glass-panel {
+  background: rgba(18, 18, 22, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Premium shadows */
+.shadow-dribbble-sm {
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.02), 0 4px 20px -2px rgba(0, 0, 0, 0.02);
+}
+
+.shadow-dribbble-md {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px -1px rgba(0, 0, 0, 0.02);
+}
+
+.shadow-dribbble-lg {
+  box-shadow: 0 25px 60px -15px rgba(110, 69, 226, 0.05), 0 10px 30px -10px rgba(0, 0, 0, 0.03);
+}
+
+/* Smooth micro-animations */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -20px rgba(110, 69, 226, 0.08), 0 10px 25px -15px rgba(0, 0, 0, 0.03);
+  border-color: rgba(110, 69, 226, 0.2);
+}
+
+.hover-glow {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-glow:hover {
+  box-shadow: 0 0 30px 5px rgba(110, 69, 226, 0.15);
+  border-color: rgba(110, 69, 226, 0.3);
 }
 
 .tech-icon {
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tech-icon:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px) scale(1.05);
 }

@@ -1,238 +1,165 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { FaReact, FaNodeJs, FaJava, FaMobileAlt } from "react-icons/fa";
-import {
-  SiMongodb,
-  SiExpress,
-  SiMysql,
-  SiDocker,
-  SiKubernetes,
-  SiSpringboot,
-  SiGraphql,
-  SiAmazon,
-} from "react-icons/si";
-import { FiArrowRight } from "react-icons/fi";
+import { FiCode, FiSmartphone, FiDatabase, FiLayers, FiCloud, FiCheck } from "react-icons/fi";
 
-export default function Technologies() {
-  const [activeFilter, setActiveFilter] = useState("All");
-
-  const techStack = [
+export default function Services() {
+  const servicesList = [
     {
-      name: "MongoDB",
-      icon: <SiMongodb className="w-5 h-5 text-gray-600" />,
-      color: "from-green-500 to-green-600",
-      border: "from-green-500 to-green-600",
-      bg: "bg-gradient-to-br from-green-500/5 to-green-600/5",
-      category: "Database",
-      description: "NoSQL database for modern applications",
+      title: "Web App Development",
+      description:
+        "Building fast, search-optimized, and interactive web applications utilizing ReactJS and NextJS. From landing pages to enterprise SaaS products.",
+      icon: <FiCode className="w-6 h-6 text-[#6E45E2]" />,
+      bg: "bg-[#6E45E2]/5 border-[#6E45E2]/10",
+      iconBg: "bg-[#6E45E2]/10",
+      technologies: ["ReactJS", "Next.js", "TailwindCSS", "Javascript"],
     },
     {
-      name: "Express.js",
-      icon: <SiExpress className="w-5 h-5 text-gray-600" />,
-      color: "from-gray-600 to-gray-800",
-      border: "from-gray-600 to-gray-800",
-      bg: "bg-gradient-to-br from-gray-600/5 to-gray-800/5",
-      category: "Backend",
-      description: "Minimalist web framework for Node.js",
+      title: "Mobile App Development",
+      description:
+        "High-fidelity cross-platform mobile apps for iOS and Android built with React Native and Expo. Seamless performance and native experience.",
+      icon: <FiSmartphone className="w-6 h-6 text-[#10B981]" />,
+      bg: "bg-[#10B981]/5 border-[#10B981]/10",
+      iconBg: "bg-[#10B981]/10",
+      technologies: ["React Native", "Expo", "iOS & Android", "API Link"],
     },
     {
-      name: "React",
-      icon: <FaReact className="w-5 h-5 text-gray-600" />,
-      color: "from-blue-400 to-blue-600",
-      border: "from-blue-400 to-blue-600",
-      bg: "bg-gradient-to-br from-blue-400/5 to-blue-600/5",
-      category: "Frontend",
-      description: "Library for building user interfaces",
+      title: "Backend & API Engineering",
+      description:
+        "Designing highly secure, scalable, and responsive server architectures. Powerful microservices and RESTful / GraphQL API designs.",
+      icon: <FiDatabase className="w-6 h-6 text-[#3B82F6]" />,
+      bg: "bg-[#3B82F6]/5 border-[#3B82F6]/10",
+      iconBg: "bg-[#3B82F6]/10",
+      technologies: ["Node.js", "Express", "MongoDB", "MySQL"],
     },
     {
-      name: "Node.js",
-      icon: <FaNodeJs className="w-5 h-5 text-gray-600" />,
-      color: "from-green-500 to-green-700",
-      border: "from-green-500 to-green-700",
-      bg: "bg-gradient-to-br from-green-500/5 to-green-700/5",
-      category: "Backend",
-      description: "JavaScript runtime environment",
+      title: "UI/UX Product Design",
+      description:
+        "Creating beautiful, modern, and user-centric wireframes and layouts on Figma. Implementing minimalistic designs aligned with modern Dribbble aesthetics.",
+      icon: <FiLayers className="w-6 h-6 text-[#EC4899]" />,
+      bg: "bg-[#EC4899]/5 border-[#EC4899]/10",
+      iconBg: "bg-[#EC4899]/10",
+      technologies: ["Figma", "User Journey", "Wireframing", "Interactive Prototypes"],
     },
     {
-      name: "MySQL",
-      icon: <SiMysql className="w-5 h-5 text-gray-600" />,
-      color: "from-blue-500 to-blue-700",
-      border: "from-blue-500 to-blue-700",
-      bg: "bg-gradient-to-br from-blue-500/5 to-blue-700/5",
-      category: "Database",
-      description: "Relational database management system",
-    },
-    {
-      name: "Java",
-      icon: <FaJava className="w-5 h-5 text-gray-600" />,
-      color: "from-red-500 to-red-700",
-      border: "from-red-500 to-red-700",
-      bg: "bg-gradient-to-br from-red-500/5 to-red-700/5",
-      category: "Backend",
-      description: "Object-oriented programming language",
-    },
-    {
-      name: "React Native",
-      icon: <FaMobileAlt className="w-5 h-5 text-gray-600" />,
-      color: "from-blue-300 to-blue-500",
-      border: "from-blue-300 to-blue-500",
-      bg: "bg-gradient-to-br from-blue-300/5 to-blue-500/5",
-      category: "Mobile",
-      description: "Framework for cross-platform apps",
-    },
-    {
-      name: "Docker",
-      icon: <SiDocker className="w-5 h-5 text-gray-600" />,
-      color: "from-blue-500 to-blue-600",
-      border: "from-blue-500 to-blue-600",
-      bg: "bg-gradient-to-br from-blue-500/5 to-blue-600/5",
-      category: "DevOps",
-      description: "Containerization platform",
-    },
-    {
-      name: "Kubernetes",
-      icon: <SiKubernetes className="w-5 h-5 text-gray-600" />,
-      color: "from-blue-600 to-blue-800",
-      border: "from-blue-600 to-blue-800",
-      bg: "bg-gradient-to-br from-blue-600/5 to-blue-800/5",
-      category: "DevOps",
-      description: "Container orchestration system",
-    },
-    {
-      name: "Spring Boot",
-      icon: <SiSpringboot className="w-5 h-5 text-gray-600" />,
-      color: "from-green-500 to-green-700",
-      border: "from-green-500 to-green-700",
-      bg: "bg-gradient-to-br from-green-500/5 to-green-700/5",
-      category: "Backend",
-      description: "Framework for Java applications",
-    },
-    {
-      name: "GraphQL",
-      icon: <SiGraphql className="w-5 h-5 text-gray-600" />,
-      color: "from-pink-500 to-pink-700",
-      border: "from-pink-500 to-pink-700",
-      bg: "bg-gradient-to-br from-pink-500/5 to-pink-700/5",
-      category: "API",
-      description: "Query language for APIs",
-    },
-    {
-      name: "AWS",
-      icon: <SiAmazon className="w-5 h-5 text-gray-600" />,
-      color: "from-yellow-500 to-yellow-600",
-      border: "from-yellow-500 to-yellow-600",
-      bg: "bg-gradient-to-br from-yellow-500/5 to-yellow-600/5",
-      category: "Cloud",
-      description: "Cloud computing services",
+      title: "DevOps & Cloud Integration",
+      description:
+        "Automating workflows and managing cloud servers on AWS. Containerization, CI/CD pipelines, and zero-downtime application deployments.",
+      icon: <FiCloud className="w-6 h-6 text-[#F59E0B]" />,
+      bg: "bg-[#F59E0B]/5 border-[#F59E0B]/10",
+      iconBg: "bg-[#F59E0B]/10",
+      technologies: ["AWS", "Docker", "CI/CD Pipelines", "Vercel / Netlify"],
     },
   ];
-
-  const categories = [
-    "All",
-    ...new Set(techStack.map((tech) => tech.category)),
-  ];
-  const filteredTech =
-    activeFilter === "All"
-      ? techStack
-      : techStack.filter((tech) => tech.category === activeFilter);
 
   return (
-    <section id="technologies" className="py-24 bg-neutral-50">
-      <div className="container mx-auto px-5 max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-20"
-        >
-          <span className="inline-block mb-4 text-sm font-medium text-[#7209b7] bg-[#7209b7]/10 px-4 py-1.5 rounded-full">
-            OUR TECHNOLOGIES
-          </span>
-          <h2 className="text-5xl font-bold mb-5 text-neutral-900">
-            Modern{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4361ee] to-[#3a0ca3]">
-              Tech Stack
+    <section id="services" className="relative py-24 bg-white dark:bg-[#0a0a0c] overflow-hidden bg-grid-subtle transition-colors duration-300">
+      {/* Decorative Blob */}
+      <div className="absolute top-1/2 left-[-10%] w-[400px] h-[400px] rounded-full bg-[#89D4CF]/5 blur-3xl pointer-events-none" />
+
+      <div className="relative container mx-auto px-6 max-w-7xl">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#6E45E2]/5 dark:bg-[#6E45E2]/10 rounded-full border border-[#6E45E2]/10 dark:border-[#6E45E2]/20 mb-4"
+          >
+            <span className="text-xs font-bold text-[#6E45E2] uppercase tracking-wider">What We Provide</span>
+          </motion.div>
+          
+          <motion.h2
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-3xl sm:text-5xl font-extrabold text-neutral-900 dark:text-white leading-tight tracking-tight mb-5"
+          >
+            Software solutions designed to{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6E45E2] to-[#89D4CF]">
+              scale your business.
             </span>
-          </h2>
-          <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
-            Cutting-edge technologies powering exceptional digital experiences
-          </p>
-        </motion.div>
+          </motion.h2>
 
-        {/* Category Filters */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
-          {categories.map((category, index) => (
-            <button
-              key={index}
-              onClick={() => setActiveFilter(category)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                activeFilter === category
-                  ? "bg-gradient-to-r from-[#4361ee] to-[#3a0ca3] text-white shadow-md"
-                  : "text-neutral-600 bg-white hover:bg-neutral-100 border border-neutral-200"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed"
+          >
+            We combine clean engineering with premium aesthetics to build high-performance products that customers love.
+          </motion.p>
+        </div>
 
-        {/* Cylindrical Capsule Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTech.map((tech, index) => (
+        {/* Services Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {servicesList.map((service, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="group"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="group relative h-full bg-[#FAF9F6] dark:bg-[#121216] p-8 rounded-[2rem] border border-neutral-200/50 dark:border-neutral-800/50 hover-lift shadow-dribbble-sm"
             >
-              <div className="relative h-full p-0.5 rounded-full hover:bg-gradient-to-r hover:from-blue-300 hover:to-purple-200 transition-all duration-500">
-                <div
-                  className={`h-full p-6 rounded-full flex items-center space-x-4 ${tech.bg} backdrop-blur-sm`}
-                >
-                  <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center text-white ${tech.color} shadow-md flex-shrink-0`}
-                  >
-                    {tech.icon}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-xl font-bold text-neutral-900 truncate">
-                      {tech.name}
-                    </h3>
-                    <p className="text-neutral-600 text-sm mt-1">
-                      {tech.description}
-                    </p>
-                  </div>
-                  <FiArrowRight className="text-[#4361ee] group-hover:text-[#3a0ca3] transition-colors flex-shrink-0 group-hover:translate-x-1 duration-300" />
+              {/* Highlight Background Hover */}
+              <div className={`absolute inset-0 rounded-[2rem] bg-gradient-to-br ${service.bg} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
+
+              <div className="relative space-y-6">
+                {/* Icon Box */}
+                <div className={`w-12 h-12 rounded-2xl ${service.iconBg} flex items-center justify-center border border-white dark:border-neutral-800 shadow-sm`}>
+                  {service.icon}
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-bold text-neutral-900 dark:text-white">{service.title}</h3>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{service.description}</p>
+                </div>
+
+                {/* Tech Pills */}
+                <div className="pt-4 border-t border-neutral-200/50 dark:border-neutral-850/50 flex flex-wrap gap-2">
+                  {service.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 bg-white dark:bg-neutral-900 text-[10px] font-bold text-neutral-500 dark:text-neutral-400 rounded-full border border-neutral-200/40 dark:border-neutral-800/40 shadow-sm flex items-center gap-1.5"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-neutral-400 dark:bg-neutral-650" />
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
             </motion.div>
           ))}
-        </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8 }}
-          className="mt-20 text-center"
-        >
-          <button className="px-10 py-4 bg-gradient-to-r from-[#4361ee] to-[#3a0ca3] hover:from-[#3a0ca3] hover:to-[#4361ee] text-white rounded-2xl font-semibold hover:shadow-xl transition-all transform hover:-translate-y-1.5 duration-500 group">
-            <span className="relative z-10">See All Technologies</span>
-            <span className="absolute inset-0 bg-gradient-to-r from-[#3a0ca3] to-[#4361ee] opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-500" />
-          </button>
-        </motion.div>
+          {/* Dynamic "Custom Project" CTA Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="group relative h-full bg-gradient-to-br from-[#6E45E2] to-[#89D4CF] p-8 rounded-[2rem] text-white flex flex-col justify-between shadow-dribbble-md hover-lift"
+          >
+            <div className="space-y-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-white/80">Tailored For You</span>
+              <h3 className="text-2xl font-black leading-tight">Need a custom software solution?</h3>
+              <p className="text-sm text-white/80 leading-relaxed">
+                Tell us about your specific goals, technology stack requirements, or timeframe. We&apos;ll outline a bespoke development plan.
+              </p>
+            </div>
+            
+            <div className="pt-8 flex items-center gap-3">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white text-neutral-900 font-bold rounded-full text-xs shadow-sm hover:bg-neutral-50 transition-colors"
+              >
+                Inquire Project <FiCheck className="text-base text-[#6E45E2]" />
+              </a>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Head>
-        <title>HustleCode Studio | MERN, Java, DevOps Experts</title>
+        <title>WebCraft Studio | MERN, Java, DevOps Experts</title>
         <meta
           name="description"
           content="We build scalable web and mobile applications using MERN stack, Java, React Native, and DevOps practices"

@@ -1,201 +1,175 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiArrowRight, FiExternalLink } from "react-icons/fi";
-import { FaReact, FaNode, FaFigma } from "react-icons/fa";
-import { SiNextdotjs, SiTailwindcss, SiFirebase } from "react-icons/si";
-import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
+import { FaReact, FaFigma } from "react-icons/fa";
+import { SiNextdotjs, SiTailwindcss, SiFirebase, SiExpo } from "react-icons/si";
 
 export default function ProjectShowcase() {
   const projects = [
     {
+      title: "rajuleye.com",
+      description: "Premium ophthalmology clinic web application featuring Doctor consultations, automated schedules, and patient portal integrations.",
+      tech: ["Next.js", "TailwindCSS", "Node.js"],
+      year: "2025",
+      link: "https://rajuleye.com",
+      image: "/images/ui1.png",
+      accent: "bg-[#6E45E2]/5",
+      icons: [
+        <SiNextdotjs className="w-4 h-4 text-black dark:text-white" key="next" />,
+        <SiTailwindcss className="w-4 h-4 text-[#06B6D4]" key="tailwind" />,
+      ],
+    },
+    {
       title: "Nexus Dashboard",
-      description:
-        "AI-powered analytics platform with real-time data visualization",
-      tech: ["Next.js", "Tailwind", "Node.js"],
-      year: "2023",
+      description: "AI-powered analytics platform with real-time data visualization and reports.",
+      tech: ["Next.js", "TailwindCSS", "Node.js"],
+      year: "2025",
       link: "#",
-      image: "./images/ui2.png",
-      accent: "bg-gradient-to-br from-violet-100 to-indigo-100",
+      image: "/images/ui2.png",
+      accent: "bg-[#6E45E2]/5",
       icons: [
-        <SiNextdotjs className="w-5 h-5 text-neutral-900" key="next" />,
-        <SiTailwindcss className="w-5 h-5 text-cyan-500" key="tailwind" />,
-        <FaNode className="w-5 h-5 text-green-600" key="node" />,
+        <SiNextdotjs className="w-4 h-4 text-black dark:text-white" key="next" />,
+        <SiTailwindcss className="w-4 h-4 text-[#06B6D4]" key="tailwind" />,
       ],
     },
     {
-      title: "Pulse Mobile",
-      description:
-        "Health tracking app with wearable integration and ML insights",
-      tech: ["React Native", "Firebase", "TensorFlow"],
-      year: "2023",
+      title: "Pulse Mobile App",
+      description: "Fitness and health tracking app featuring hardware integration and machine learning insights.",
+      tech: ["React Native", "Expo", "Firebase"],
+      year: "2025",
       link: "#",
-      image: "./images/ui6.png",
-      accent: "bg-gradient-to-br from-rose-100 to-pink-100",
+      image: "/images/ui6.png",
+      accent: "bg-[#10B981]/5",
       icons: [
-        <FaReact className="w-5 h-5 text-blue-500" key="react" />,
-        <SiFirebase className="w-5 h-5 text-amber-500" key="firebase" />,
-        <FaFigma className="w-5 h-5 text-purple-500" key="figma" />,
+        <FaReact className="w-4 h-4 text-[#61DAFB]" key="react" />,
+        <SiExpo className="w-4 h-4 text-[#000020] dark:text-white" key="expo" />,
+        <SiFirebase className="w-4 h-4 text-[#FFCA28]" key="firebase" />,
       ],
     },
     {
-      title: "Aurora Design System",
-      description:
-        "Enterprise-grade component library for fintech applications",
-      tech: ["TypeScript", "Storybook", "Figma"],
+      title: "Aurora Component System",
+      description: "Enterprise component library and token system optimized for web performance.",
+      tech: ["TypeScript", "TailwindCSS", "Figma"],
       year: "2024",
       link: "#",
-      image: "./images/ui4.png",
-      accent: "bg-gradient-to-br from-blue-100 to-teal-100",
+      image: "/images/ui4.png",
+      accent: "bg-[#3B82F6]/5",
       icons: [
-        <SiNextdotjs className="w-5 h-5 text-neutral-900" key="next" />,
-        <FaFigma className="w-5 h-5 text-purple-500" key="figma" />,
-        <SiTailwindcss className="w-5 h-5 text-cyan-500" key="tailwind" />,
+        <FaReact className="w-4 h-4 text-[#61DAFB]" key="react" />,
+        <FaFigma className="w-4 h-4 text-[#F24E1E]" key="figma" />,
+        <SiTailwindcss className="w-4 h-4 text-[#06B6D4]" key="tailwind" />,
       ],
     },
   ];
 
   return (
-    <section className="relative py-24 md:py-32 bg-white overflow-hidden">
-      {/* Subtle background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full bg-violet-50 blur-3xl"></div>
-        <div className="absolute bottom-1/3 -right-20 w-96 h-96 rounded-full bg-indigo-50 blur-3xl"></div>
-      </div>
+    <section id="projects" className="relative py-24 bg-white dark:bg-[#0a0a0c] overflow-hidden bg-grid-subtle transition-colors duration-300">
+      {/* Background Decorative Vector */}
+      <div className="absolute top-[10%] right-[-10%] w-[350px] h-[350px] rounded-full bg-[#6E45E2]/5 blur-3xl pointer-events-none" />
 
-      <div className="relative container mx-auto px-5 max-w-7xl">
-        {/* Animated header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-20"
-        >
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-            <div>
-              <span className="inline-block mb-3 text-xs font-medium tracking-wider text-cyan-500 uppercase">
-                Selected Works
-              </span>
-              <h2 className="text-4xl md:text-6xl font-bold text-neutral-900">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-900 to-neutral-700">
-                  Innovation
-                </span>
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">
-                  Showcase
-                </span>
-              </h2>
-            </div>
-            <Link
-              href="/work"
-              className="group flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              <span className="border-b border-transparent group-hover:border-cyan-500 transition-all">
-                View all projects
-              </span>
-              <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Projects grid - Ultra modern layout */}
-        <div className="grid gap-8 md:gap-12">
-          {projects.map((project, index) => (
+      <div className="relative container mx-auto px-6 max-w-7xl">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
+          <div className="max-w-2xl">
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 60 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{
-                duration: 0.8,
-                delay: index * 0.1,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="relative group"
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#6E45E2]/5 dark:bg-[#6E45E2]/10 rounded-full border border-[#6E45E2]/10 dark:border-[#6E45E2]/20 mb-4"
             >
-              <div className="absolute inset-0 rounded-4xl overflow-hidden">
-                <div
-                  className={`absolute inset-0 ${project.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-                ></div>
-                <div className="absolute inset-0.5 rounded-[calc(2.5rem-2px)] border border-neutral-200 group-hover:border-neutral-300 transition-all duration-500"></div>
-              </div>
-
-              <div className="relative grid lg:grid-cols-5 gap-8 p-1">
-                {/* Project meta */}
-                <div className="lg:col-span-2 flex flex-col justify-between p-6 lg:p-8">
-                  <div>
-                    <div className="flex items-center gap-3 mb-4">
-                      {project.icons.map((icon, i) => (
-                        <div
-                          key={i}
-                          className="p-2 bg-white rounded-3xl shadow-sm border border-neutral-100"
-                        >
-                          {icon}
-                        </div>
-                      ))}
-                    </div>
-                    <span className="inline-block mb-2 text-sm text-cyan-500">
-                      {project.year}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-3">
-                      {project.title}
-                    </h3>
-                    <p className="text-neutral-600">{project.description}</p>
-                  </div>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.tech.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 text-xs font-medium bg-white text-neutral-700 rounded-full border border-neutral-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Project visual */}
-                <div className="lg:col-span-3 relative h-64 lg:h-auto rounded-4xl overflow-hidden border border-neutral-200 group-hover:border-neutral-300 transition-all shadow-sm">
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/80 to-white/30 z-10">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="absolute bottom-6 left-6 z-20">
-                    <a
-                      href={project.link}
-                      className="flex items-center gap-2 px-4 py-2 bg-neutral-900 text-white rounded-full text-sm font-medium hover:bg-neutral-800 transition-all shadow-md"
-                    >
-                      View Project <FiExternalLink className="text-sm" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+              <span className="text-xs font-bold text-[#6E45E2] uppercase tracking-wider">Our Works</span>
             </motion.div>
-          ))}
+            
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-neutral-900 dark:text-white leading-tight tracking-tight">
+              Crafting premium solutions,{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6E45E2] to-[#89D4CF]">
+                one project at a time.
+              </span>
+            </h2>
+          </div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-200 dark:border-neutral-850 hover:border-neutral-900 dark:hover:border-white text-neutral-800 dark:text-neutral-250 hover:text-neutral-900 dark:hover:text-white font-bold rounded-full text-sm transition-all"
+            >
+              Start a custom project <FiArrowUpRight />
+            </a>
+          </motion.div>
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-24 text-center"
-        >
-          <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-6">
-            Ready to build something extraordinary?
-          </h3>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-full font-bold hover:shadow-lg hover:shadow-cyan-500/30 transition-all hover:-translate-y-1"
-          >
-            Start Your Project
-          </Link>
-        </motion.div>
+        {/* Projects Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
+            <motion.a
+              key={project.title}
+              href={project.link}
+              target={project.link.startsWith("http") ? "_blank" : undefined}
+              rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="group flex flex-col h-full bg-[#FAF9F6] dark:bg-[#121216] border border-neutral-200/50 dark:border-neutral-800/50 rounded-[2.5rem] overflow-hidden hover-lift shadow-dribbble-sm cursor-pointer"
+            >
+              {/* Card visual */}
+              <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200/40 dark:border-neutral-800/40">
+                {/* Visual accent background overlay */}
+                <div className={`absolute inset-0 ${project.accent} group-hover:scale-105 transition-transform duration-500`} />
+                
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 relative z-10"
+                />
+
+                <div className="absolute top-4 left-4 z-20 flex gap-1.5">
+                  {project.icons.map((icon, i) => (
+                    <div
+                      key={i}
+                      className="w-7 h-7 bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200/40 dark:border-neutral-800/40 shadow-sm flex items-center justify-center"
+                    >
+                      {icon}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="absolute top-4 right-4 z-20">
+                  <span className="px-2.5 py-1 bg-white dark:bg-neutral-900 text-[10px] font-bold text-neutral-500 dark:text-neutral-400 rounded-full border border-neutral-200/40 dark:border-neutral-800/40 shadow-sm">
+                    {project.year}
+                  </span>
+                </div>
+              </div>
+
+              {/* Card text */}
+              <div className="flex-grow p-6 flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white group-hover:text-[#6E45E2] dark:group-hover:text-[#89D4CF] transition-colors flex items-center justify-between">
+                    {project.title}
+                    <FiArrowUpRight className="text-neutral-400 group-hover:text-[#6E45E2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </h3>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">{project.description}</p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-200/40 dark:border-neutral-800/40">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 bg-white dark:bg-neutral-900 text-[9px] font-bold text-[#6E45E2] dark:text-[#89D4CF] rounded-full border border-[#6E45E2]/10 dark:border-[#6E45E2]/20"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.a>
+          ))}
+        </div>
       </div>
     </section>
   );
